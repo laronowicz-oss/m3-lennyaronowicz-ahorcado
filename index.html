@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ahorcado Mecánico</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Welcome Screen -->
+      <section id="welcome-screen" class="screen">
+        <div class="card welcome-card">
+          <h1 class="title">Ahorcado Mecánico</h1>
+          <div class="hero-illustration" aria-hidden="true">
+            <!-- Simple SVG car/wrench illustration -->
+            <svg viewBox="0 0 200 80" class="hero-svg">
+              <rect x="0" y="0" width="200" height="80" rx="8" fill="#0f1724" opacity="0.06"/>
+              <g fill="#F59E0B">
+                <path d="M10 60 L40 40 L70 60 Z" opacity="0.9"/>
+              </g>
+            </svg>
+          </div>
+
+          <label class="label">Nombre del participante</label>
+          <input id="player-name" class="input" placeholder="Tu nombre" maxlength="30" />
+
+          <label class="label">Dificultad</label>
+          <select id="difficulty-select" class="input">
+            <option value="facil">Fácil</option>
+            <option value="media">Media</option>
+            <option value="dificil">Difícil</option>
+          </select>
+
+          <div class="actions">
+            <button id="start-btn" class="btn primary">Comenzar</button>
+            <button id="open-ranking-btn" class="btn">Ver Ranking</button>
+          </div>
+
+          <p class="hint">Adivina palabras relacionadas con la mecánica automotriz.</p>
+        </div>
+      </section>
+
+      <!-- Game Screen -->
+      <section id="game-screen" class="screen hidden">
+        <div class="topbar">
+          <div>Jugador: <span id="display-player"></span></div>
+          <div>Dificultad: <strong id="display-difficulty"></strong></div>
+          <div>Intentos: <span id="attempts-left"></span></div>
+        </div>
+
+        <div class="game-area">
+          <div class="hangman-area">
+            <svg id="hangman-svg" viewBox="0 0 200 220"></svg>
+          </div>
+
+          <div class="word-area" id="word-area" aria-live="polite"></div>
+
+          <div class="keyboard" id="keyboard"></div>
+
+          <div class="used-letters">Letras usadas: <span id="used-letters">-</span></div>
+        </div>
+
+        <div class="game-actions">
+          <button id="give-up" class="btn">Rendirse</button>
+          <button id="to-ranking" class="btn">Ranking</button>
+          <button id="back-welcome" class="btn">Volver</button>
+        </div>
+      </section>
+
+      <!-- Final Screen -->
+      <section id="final-screen" class="screen hidden">
+        <div class="card final-card">
+          <h2 id="final-title"></h2>
+          <p id="final-message"></p>
+          <ul class="final-stats">
+            <li>Participante: <strong id="final-player"></strong></li>
+            <li>Palabra correcta: <strong id="final-word"></strong></li>
+            <li>Dificultad: <strong id="final-difficulty"></strong></li>
+            <li>Intentos usados: <strong id="final-attempts-used"></strong></li>
+            <li>Puntaje: <strong id="final-score"></strong></li>
+          </ul>
+
+          <div class="actions">
+            <button id="play-again" class="btn primary">Jugar otra vez</button>
+            <button id="final-to-ranking" class="btn">Ver Ranking</button>
+            <button id="final-back" class="btn">Volver al inicio</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ranking Screen -->
+      <section id="ranking-screen" class="screen hidden">
+        <div class="card ranking-card">
+          <h2>Ranking - Top 10</h2>
+          <table id="ranking-table" class="ranking-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Puntaje</th>
+                <th>Dificultad</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="actions">
+            <button id="ranking-back" class="btn">Volver</button>
+            <button id="clear-ranking" class="btn">Limpiar Ranking</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
